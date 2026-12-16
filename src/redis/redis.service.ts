@@ -6,7 +6,13 @@ export class RedisService implements OnModuleDestroy{
     private readonly client: Redis;
 
     constructor(private readonly config: ConfigService) {
-    this.client = new Redis(this.config.get<string>('REDIS_URL') ?? 'redis://localhost:6379');
+    this.client = new Redis(this.config.get<string>('REDIS_URL') ?? 'redis://localhost:6380');
+    this.client.on('connect', () => {
+        console.log('Connected to Redis');
+    });
+    this.client.on('error', (err) => {
+        console.log('Redis connection error:', err);
+    });
 }
     async setValue(key: string, value: string , ttlSeconds?:number) {
          if (ttlSeconds !== undefined) {
