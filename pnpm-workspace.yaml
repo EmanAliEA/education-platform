@@ -1,0 +1,8 @@
+allowBuilds:
+  '@scarf/scarf': false
+  esbuild: false
+permissions:
+  '@prisma/orm-postgres':
+    skills: false
+  prisma:
+    skills: false
