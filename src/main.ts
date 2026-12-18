@@ -13,7 +13,6 @@ async function bootstrap() {
   app.useSecurityHeaders(); // <-- built-in NestJS security headers (replaces helmet)
   app.use(compression());
   app.enableCors();
-  app.setGlobalPrefix('api/v1');
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true, // strips properties not defined in the DTO
