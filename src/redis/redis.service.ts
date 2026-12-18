@@ -6,7 +6,13 @@ export class RedisService implements OnModuleDestroy{
     private readonly client: Redis;
 
     constructor(private readonly config: ConfigService) {
-    this.client = new Redis(this.config.get<string>('REDIS_URL') ?? 'redis://localhost:6380');
+    this.client = new Redis(
+  this.config.get<string>('REDIS_URL') ?? 'redis://localhost:6380',
+  {
+    keyPrefix: this.config.get<string>('REDIS_KEY_PREFIX') ?? 'edu:',
+  },
+);
+
     this.client.on('connect', () => {
         console.log('Connected to Redis');
     });
